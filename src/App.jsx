@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { shortenUrl } from './shorten.js'
 
 const assets = `${import.meta.env.BASE_URL}images/`
@@ -12,6 +12,7 @@ const social = ['facebook', 'twitter', 'pinterest', 'instagram']
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef(null)
   const [input, setInput] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -39,9 +40,9 @@ function App() {
   }
 
   return <>
-    <header className="site-header container">
+    <header className="site-header container" onKeyDown={(event) => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuButton.current?.focus() } }}>
       <a href="#top" aria-label="Shortly home"><img src={`${assets}logo.svg`} alt="Shortly" className="logo" /></a>
-      <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}><span></span><span></span><span></span></button>
+      <button ref={menuButton} className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}><span></span><span></span><span></span></button>
       <nav id="navigation" className={`navigation ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
         <div className="nav-links"><a href="#features" onClick={() => setMenuOpen(false)}>Features</a><a href="#boost" onClick={() => setMenuOpen(false)}>Pricing</a><a href="#footer" onClick={() => setMenuOpen(false)}>Resources</a></div>
         <div className="nav-account"><a href="#shorten" onClick={() => setMenuOpen(false)}>Login</a><a className="button small" href="#shorten" onClick={() => setMenuOpen(false)}>Sign Up</a></div>
