@@ -1,7 +1,7 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { shortenUrl } from './shorten.js'
 
-const assets = '/images/'
+const assets = `${import.meta.env.BASE_URL}images/`
 const features = [
   ['icon-brand-recognition.svg', 'Brand Recognition', 'Boost your brand recognition with each click. Generic links don’t mean a thing. Branded links help instil confidence in your content.'],
   ['icon-detailed-records.svg', 'Detailed Records', 'Gain insights into who is clicking your links. Knowing when and where people engage with your content helps inform better decisions.'],
